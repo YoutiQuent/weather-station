@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ma station météo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">MESURES EN DIRECT</p>
+      <h1>Station météo</h1>
+      <p class="subtitle">ESP32 · BME280 · Raspberry Pi</p>
+    </div>
+    <div id="status" class="status">
+      <span class="dot"></span>
+      Connexion...
+    </div>
+    
+  </header>
+  
+  <main>
+    <section class="cards">
+      <article class="card temperature">
+        <div class="card-label">Température</div>
+        <div class="value">
+          <span id="temperature">--</span><small>°C</small>
+        </div>
+        <p>Température de l'air</p>
+      </article>
+
+      <article class="card humidity">
+        <div class="card-label">Humidité relative</div>
+        <div class="value">
+          <span id="humidity">--</span><small>%</small>
+        </div>
+        <p>Humidité de l'air</p>
+      </article>
+      
+      <article class="card pressure">
+        <div class="card-label">Pression atmosphérique</div>
+        <div class="value">
+          <span id="pressure">--</span><small>hPa</small>
+        </div>
+        <p>Pression mesurée par le BME280</p>
+      </article>
+      
+      <article class="card wind-speed">
+        <div class="card-label">Vitesse du vent</div>
+        <div class="value">
+          <span id="wind-speed">--</span><small>km/h</small>
+        </div>
+        <p>Vitesse mesurée par l'anémomètre</p>
+      </article>
+
+      <article class="card wind-direction">
+        <div class="card-label">Direction du vent</div>
+        <div class="value">
+          <span id="wind-direction">--</span>
+        </div>
+        <p>Direction du vent mesurée</p>
+      </article>
+
+      <article class="card rainfall_intensity">
+        <div class="card-label">Précipitations</div>
+        <div class="value">
+          <span id="rainfall_intensity">--</span><small>mm/h</small>
+        </div>
+        <p>Intensité des précipitations</p>
+      </article>
+
+      <article class="card rainfall">
+        <div class="card-label">Précipitations</div>
+        <div class="value">
+          <span id="rainfall">--</span><small>mm</small>
+        </div>
+        <p>Quantité d'eau</p>
+      </article>
+
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Historique</h2>
+          <p id="last-update">En attente de mesures...</p>
+        </div>
+        <button id="refresh">Actualiser</button>
+      </div>
+
+      <label for="chartType">Graphique à afficher</label>
+      <select id="chartType">
+        <option value="temperature">Température (°C)</option>
+        <option value="humidity">Humidité (%)</option>
+        <option value="pressure">Pression (hPa)</option>
+        <option value="wind_speed">Vitesse du vent</option>
+        <option value="rainfall">Précipitations</option>
+      </select>
+
+      <div class="chart-container">
+        <canvas id="chart" aria-label="Historique des mesures"></canvas>
+      </div>
+      <p class="note">
+        Le graphique présente les 500 dernières mesures au maximum.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Dernières mesures</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date et heure</th>
+              <th>Temp. (°C)</th>
+              <th>Humidité (%)</th>
+              <th>Pression (hPa)</th>
+            </tr>
+          </thead>
+          <tbody id="history">
+            <tr><td colspan="4">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Données conservées localement sur le Raspberry Pi.
+    <nav class="language-selector" aria-label="Choisir la langue">
+    <a href="/fr">Français</a>
+    <span>|</span>
+    <a href="/">Deutsch</a>
+  </nav>
+  </footer>
+</body>
+</html>
